@@ -20,8 +20,31 @@ struct MyStringHash {
     HASH_INDEX_T operator()(const std::string& k) const
     {
         // Add your code here
+        unsigned long long w[5] = {0};
 
+        int index = 4;
+        int count = 0;
+        unsigned long long power =1;
 
+        for (int i = (int)k.size() -1; i >= 0; i--){
+          w[index] += letterDigitToNumber(k[i])* power;
+
+          power *= 36;
+          count++;
+
+          if (count == 6){
+            index--;
+            count = 0;
+            power = 1;
+          }
+        }
+        unsigned long long hash = 0;
+        
+        for (int i = 0; i < 5; i++){
+          hash += rValues[i] * w[i];
+
+        }
+        return hash;
     }
 
     // A likely helper function is to convert a-z,0-9 to an integral value 0-35
@@ -29,6 +52,14 @@ struct MyStringHash {
     {
         // Add code here or delete this helper function if you do not want it
 
+        letter = std::tolower(letter);
+
+        if (letter >= 'a' && letter <= 'z'){
+          return letter - 'a';
+        }
+        else {
+          return letter - '0' + 26;
+        }
     }
 
     // Code to generate the random R values
